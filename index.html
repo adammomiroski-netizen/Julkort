@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Julkort</title>
+    <style>
+      canvas {
+        border: 1px solid black;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas" width="500" height="500"></canvas>
+    <script type="application/javascript">
+      function draw() {
+        const canvas = document.getElementById("canvas");
+        if (canvas.getContext) {
+          const ctx = canvas.getContext("2d");
+
+          // 1. Bakgrund: Himmel och snömark
+          ctx.fillStyle = "rgb(20 35 70)";
+          ctx.fillRect(0, 0, 500, 380);
+
+          ctx.fillStyle = "rgb(240 248 255)";
+          ctx.fillRect(0, 380, 500, 120);
+
+          // 2. Julgran (stam + två trianglar)
+          ctx.fillStyle = "rgb(100 60 20)";
+          ctx.fillRect(235, 330, 30, 50);
+
+          ctx.fillStyle = "rgb(30 120 40)";
+          // Nedersta triangeln
+          ctx.beginPath();
+          ctx.moveTo(250, 210);
+          ctx.lineTo(160, 330);
+          ctx.lineTo(340, 330);
+          ctx.fill();
+
+          // Översta triangeln
+          ctx.beginPath();
+          ctx.moveTo(250, 130);
+          ctx.lineTo(185, 240);
+          ctx.lineTo(315, 240);
+          ctx.fill();
+
+          // 3. Stjärna i toppen (gul cirkel)
+          ctx.fillStyle = "rgb(255 215 0)";
+          ctx.beginPath();
+          ctx.arc(250, 125, 12, 0, Math.PI * 2, true);
+          ctx.fill();
+
+          // 4. Julklapp under granen
+          ctx.fillStyle = "rgb(200 0 0)";
+          ctx.fillRect(180, 355, 35, 30);
+
+          ctx.fillStyle = "rgb(255 215 0)";
+          ctx.fillRect(195, 355, 5, 30);
+          ctx.fillRect(180, 367, 35, 5);
+
+          // 5. Snöflingor med en enkel for-loop
+          ctx.fillStyle = "rgb(255 255 255)";
+          for (let i = 0; i < 10; i++) {
+            ctx.beginPath();
+            ctx.arc(40 + i * 45, 50 + (i % 2) * 35, 3, 0, Math.PI * 2, true);
+            ctx.fill();
+          }
+
+          // 6. Text längst ner
+          ctx.fillStyle = "rgb(200 0 0)";
+          ctx.font = "48px serif";
+          ctx.fillText("God Jul!", 165, 455);
+        }
+      }
+      draw();
+    </script>
+  </body>
+</html>
